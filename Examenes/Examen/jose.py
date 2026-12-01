@@ -43,6 +43,8 @@ def preparar_estructras(categorias_lista,ids_lista,datos_lista):
     }   
     catalogo_dict = dict(zip(ids_lista,datos))
 
+    """ no se puede continuar con lo demas, porque no puedo hacer bien ell dict para luego juntarlos """
+
     print("CATALOGO")
     for clave,valor in catalogo_dict.items():
         print(clave, "" ,valor)
