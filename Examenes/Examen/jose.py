@@ -33,22 +33,17 @@ catalogo_dict = {}
     A.Convierte las listas iniciales en un conjunto de categorías y un diccionario
     realizando el casting de tipos.
     """
-def preparar_estructras(categorias_lista,ids_lista,datos_lista):
+def preparar_estructuras(categorias_lista,ids_lista,datos_lista):
     categoria_set = set(categorias_lista)
-    print("CATEGORIAS")
-    print(categoria_set)
+    productos = zip(ids_lista,datos_lista)
 
-    datos = {
-        "nombre" : datos_lista[0][0],"categoria" : datos_lista[0][1],"precio" :float(datos_lista[0][2]),"stock" :int(datos_lista[0][3])
-    }   
-    catalogo_dict = dict(zip(ids_lista,datos))
-
-    """ no se puede continuar con lo demas, porque no puedo hacer bien ell dict para luego juntarlos """
-
-    print("CATALOGO")
-    for clave,valor in catalogo_dict.items():
-        print(clave, "" ,valor)
-
+    for id,datos in productos:
+        catalogo_dict[id]={
+            "nombre":datos[0],
+            "categoria":datos[1],
+            "precio":float(datos[2]),
+            "stock":int(datos[3])
+        }
 
 """B.1 Devuelve un conjunto con las categorías únicas que tienen al menos una venta efectiva."""
 
@@ -89,7 +84,7 @@ def get_categorias_vendidas(ventas,catelogo_dict):
 
 # 1. Preparar estructuras iniciales
 
-preparar_estructras(categorias_lista,ids_lista,datos_lista)
+preparar_estructuras(categorias_lista,ids_lista,datos_lista)
 
 
 
