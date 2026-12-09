@@ -1,0 +1,1 @@
+""" 2. Función lambda que invierte una cadena ([::-1] """
