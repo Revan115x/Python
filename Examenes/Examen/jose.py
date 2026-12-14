@@ -23,9 +23,6 @@ ventas= [
     ("P06", 3, 5)  # Intento de venta de un producto descatalogado
 ]
 
-categoria_set = []
-catalogo_dict = {}
-
 # ==============================================================================
 # 2. FUNCIONES A IMPLEMENTAR 
 # ==============================================================================
@@ -34,6 +31,9 @@ catalogo_dict = {}
     realizando el casting de tipos.
     """
 def preparar_estructuras(categorias_lista,ids_lista,datos_lista):
+    categoria_set: set[str] = set()
+    catalogo_dict: dict = {}
+
     categoria_set = set(categorias_lista)
     productos = zip(ids_lista,datos_lista)
 
@@ -45,14 +45,10 @@ def preparar_estructuras(categorias_lista,ids_lista,datos_lista):
             "stock":int(datos[3])
         }
 
+    return (categoria_set, catalogo_dict)
+
 """B.1 Devuelve un conjunto con las categorías únicas que tienen al menos una venta efectiva."""
-
-
-def get_categorias_vendidas(ventas,catelogo_dict):
-    print("a")
-
-
-
+    
 
 
 """
@@ -62,19 +58,9 @@ def get_categorias_vendidas(ventas,catelogo_dict):
 
 
 
-
-
-
-
-
-
 """
     B.3 Calcula el valor monetario total del stock restante agrupado por categoría.
     """
-
-
-
-
 
 
 
@@ -84,8 +70,9 @@ def get_categorias_vendidas(ventas,catelogo_dict):
 
 # 1. Preparar estructuras iniciales
 
-preparar_estructuras(categorias_lista,ids_lista,datos_lista)
+categoria_set, catalogo_dict = preparar_estructuras(categorias_lista, ids_lista, datos_lista)
 
+print(catalogo_dict)
 
 
 # 2. Obtener categorías con ventas efectivas
