@@ -147,8 +147,9 @@ valor_almacen: dict[str, float] = calcular_valor_almacen_por_deporte(inventario)
 
 print("\n--- VALOR ALMACÉN POR DEPORTE ---")
 deporte: str
-valor: float
+valor: float 
 for deporte, valor in valor_almacen.items():
     print(f"- {deporte}: {valor:.2f} €/día")
 
+print()
 
